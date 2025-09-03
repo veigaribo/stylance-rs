@@ -63,6 +63,8 @@ pub mod internal {
     /// Used by JoinClasses and the classes! macro to accept various types.
     pub struct MaybeStr<'a>(Option<&'a str>);
 
+    use std::borrow::Cow;
+
     pub use stylance_macros::*;
 
     fn join_opt_str_iter<'a, Iter>(iter: &mut Iter) -> String
@@ -101,6 +103,12 @@ pub mod internal {
 
     impl<'a> From<&'a String> for MaybeStr<'a> {
         fn from(value: &'a String) -> Self {
+            MaybeStr::<'a>(Some(value.as_ref()))
+        }
+    }
+
+    impl<'a> From<&'a Cow<'a, str>> for MaybeStr<'a> {
+        fn from(value: &'a Cow<'a, str>) -> Self {
             MaybeStr::<'a>(Some(value.as_ref()))
         }
     }

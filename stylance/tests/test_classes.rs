@@ -1,3 +1,5 @@
+use std::borrow::Cow;
+
 #[test]
 fn test_join_classes() {
     use stylance::JoinClasses;
@@ -10,10 +12,11 @@ fn test_join_classes() {
             true.then_some("four"),
             &String::from("five"),
             Some(&String::from("six")),
-            &("seven", "eight").join_classes()
+            &("seven", "eight").join_classes(),
+            &Cow::Borrowed("nine")
         )
             .join_classes(),
-        "one two four five six seven eight"
+        "one two four five six seven eight nine"
     );
 }
 
@@ -42,9 +45,10 @@ fn test_classes_macro_many() {
             true.then_some("four"),
             &String::from("five"),
             Some(&String::from("six")),
-            &classes!("seven", "eight")
+            &classes!("seven", "eight"),
+            &Cow::Borrowed("nine")
         ),
-        "one two four five six seven eight"
+        "one two four five six seven eight nine"
     );
 }
 
